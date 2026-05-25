@@ -65,3 +65,10 @@ data/scratch/
 *.sqlite
 *.csv
 *.parquet
+models/
+data/scratch/
+d this to your .gitignore:
+
+data/postgres/
+postgres_data/
+*.db
