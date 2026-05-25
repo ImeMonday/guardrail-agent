@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: guardrail_vector_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "443302"
+      POSTGRES_DB: guardrail_store
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d guardrail_store"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
